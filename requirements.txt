@@ -1,0 +1,10 @@
+# 运行
+Flask>=3.0
+python-docx>=1.1
+# 测试
+pytest>=8.0
+pytest-cov>=5.0
+# 实验、图表、截图（可选）
+requests>=2.31
+matplotlib>=3.8
+websocket-client>=1.7

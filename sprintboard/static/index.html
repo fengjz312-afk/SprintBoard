@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SprintBoard · 敏捷项目管理</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- 登录 / 注册 -->
+  <section id="auth-view" class="auth hidden">
+    <div class="auth-card">
+      <div class="brand big"><span class="logo">S</span>SprintBoard</div>
+      <p class="muted">面向课程项目团队的轻量级 Scrum 敏捷项目管理平台</p>
+      <div class="tabs auth-tabs">
+        <button class="tab active" data-auth="login">登录</button>
+        <button class="tab" data-auth="register">注册</button>
+      </div>
+      <form id="login-form" class="form">
+        <label>用户名或邮箱<input name="account" autocomplete="username" required></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary block" type="submit">登录</button>
+      </form>
+      <form id="register-form" class="form hidden">
+        <label>用户名<input name="username" placeholder="字母开头，3~20 位" required></label>
+        <label>邮箱<input name="email" type="email" required></label>
+        <label>称呼<input name="nickname" placeholder="团队成员看到的名字" required></label>
+        <label>密码<input name="password" type="password" placeholder="8~25 位，含字母和数字" required></label>
+        <button class="btn primary block" type="submit">注册</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">S</span>SprintBoard</div>
+      <div id="project-title" class="project-title"></div>
+      <div class="spacer"></div>
+      <span id="me" class="me"></span>
+      <button id="logout-btn" class="btn ghost small">退出</button>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-head">我的项目 <button id="new-project-btn" class="btn ghost small" title="新建项目">＋</button></div>
+        <ul id="project-list" class="project-list"></ul>
+      </aside>
+      <main class="main">
+        <nav class="tabs main-tabs" id="main-tabs">
+          <button class="tab active" data-tab="board">看板</button>
+          <button class="tab" data-tab="backlog">产品待办</button>
+          <button class="tab" data-tab="sprints">迭代与燃尽图</button>
+          <button class="tab" data-tab="stats">统计</button>
+          <button class="tab" data-tab="members">成员</button>
+        </nav>
+        <div id="content" class="content"></div>
+      </main>
+    </div>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

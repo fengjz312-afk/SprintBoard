@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+instance/
+.pytest_cache/

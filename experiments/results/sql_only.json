@@ -1,0 +1,52 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "date": "2026-12-10"
+ },
+ "rows": [
+  {
+   "n_per_project": 3000,
+   "mode": "index",
+   "query": "stories",
+   "median_ms": 19.217,
+   "plan": "SEARCH s USING INDEX idx_story_sprint (sprint_id=?) | SEARCH sp USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN | SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+  },
+  {
+   "n_per_project": 3000,
+   "mode": "index",
+   "query": "burndown_events",
+   "median_ms": 31.672,
+   "plan": "SEARCH s USING COVERING INDEX idx_story_sprint (sprint_id=?) | SEARCH e USING INDEX idx_event_story (story_id=?)"
+  },
+  {
+   "n_per_project": 3000,
+   "mode": "no_index",
+   "query": "stories",
+   "median_ms": 18.618,
+   "plan": "SEARCH s USING INDEX sqlite_autoindex_story_1 (project_id=?) | SEARCH sp USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN | SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+  },
+  {
+   "n_per_project": 3000,
+   "mode": "no_index",
+   "query": "burndown_events",
+   "median_ms": 69.777,
+   "plan": "SCAN e | SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+  },
+  {
+   "n_per_project": 3000,
+   "mode": "no_index_no_auto",
+   "query": "stories",
+   "median_ms": 23.61,
+   "plan": "SEARCH s USING INDEX sqlite_autoindex_story_1 (project_id=?) | SEARCH sp USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN | SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+  },
+  {
+   "n_per_project": 3000,
+   "mode": "no_index_no_auto",
+   "query": "burndown_events",
+   "median_ms": 67.577,
+   "plan": "SCAN e | SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+  }
+ ]
+}

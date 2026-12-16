@@ -1,0 +1,45 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "date": "2026-12-10"
+ },
+ "rows": [
+  {
+   "concurrency": 1,
+   "requests": 50,
+   "throughput_rps": 67.0,
+   "median_ms": 14.45,
+   "p95_ms": 17.63
+  },
+  {
+   "concurrency": 2,
+   "requests": 100,
+   "throughput_rps": 82.9,
+   "median_ms": 23.09,
+   "p95_ms": 37.51
+  },
+  {
+   "concurrency": 4,
+   "requests": 200,
+   "throughput_rps": 61.4,
+   "median_ms": 63.89,
+   "p95_ms": 80.12
+  },
+  {
+   "concurrency": 8,
+   "requests": 400,
+   "throughput_rps": 35.8,
+   "median_ms": 219.0,
+   "p95_ms": 272.07
+  },
+  {
+   "concurrency": 16,
+   "requests": 800,
+   "throughput_rps": 29.2,
+   "median_ms": 543.37,
+   "p95_ms": 654.26
+  }
+ ]
+}
